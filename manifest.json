@@ -1,0 +1,25 @@
+{
+  "name": "Uitstapjes — Cosa facciamo oggi?",
+  "short_name": "Uitstapjes",
+  "description": "Attività di famiglia nella Kempen e dintorni, con filtri per scegliere la gita del giorno.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFE7D8",
+  "theme_color": "#3F5C4A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
