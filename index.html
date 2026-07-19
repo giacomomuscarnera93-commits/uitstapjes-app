@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uitstapjes — Attività di famiglia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFE7D8;
+    --paper-card: #F6F0E4;
+    --paper-dim: #E4D9C4;
+    --ink: #2A2420;
+    --ink-soft: #5C5346;
+    --pine: #3F5C4A;
+    --pine-dark: #2C4234;
+    --heather: #7C6088;
+    --heather-dark: #5E4768;
+    --ochre: #C98A2E;
+    --red: #A6483A;
+    --line: #D3C5A6;
+    --line-soft: #E0D5BC;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    padding: 28px 20px 18px;
+    background: var(--pine);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(239,231,216,0.08) 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+  .header-inner { position: relative; max-width: 720px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    font-weight: 700;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin: 4px 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .subtitle { font-size: 14px; opacity: 0.82; margin-bottom: 18px; max-width: 46ch; }
+
+  .lang-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    background: rgba(239,231,216,0.14);
+    border-radius: 999px;
+    padding: 3px;
+    z-index: 2;
+  }
+  .lang-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--paper);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--ochre); color: var(--ink); opacity: 1; }
+
+  .progress-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.85;
+  }
+  .progress-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(239,231,216,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--ochre); }
+
+  /* ---------- SURPRISE BUTTON ---------- */
+  .surprise-wrap { max-width: 720px; margin: -20px auto 0; padding: 0 20px; position: relative; z-index: 5; }
+  .surprise-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--ochre);
+    color: var(--ink);
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #9c6a1f, 0 8px 16px rgba(0,0,0,0.18);
+    transition: transform 0.08s ease;
+  }
+  .surprise-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c6a1f, 0 4px 10px rgba(0,0,0,0.15); }
+  .surprise-icon {
+    font-size: 26px;
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .surprise-btn.spin .surprise-icon { transform: rotate(360deg); }
+  .surprise-sub { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 12px; opacity: 0.65; display: block; margin-top: 2px; }
+
+  /* ---------- FILTERS ---------- */
+  .filters {
+    max-width: 720px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--paper-card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .chip.active {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: var(--paper);
+  }
+  .filter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 10px 0 5px;
+  }
+  .result-count { font-size: 12px; color: var(--ink-soft); margin-top: 8px; font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between; align-items: center; }
+  .add-link-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pine-dark);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+
+  /* ---------- CARDS ---------- */
+  .grid {
+    max-width: 720px;
+    margin: 6px auto 90px;
+    padding: 10px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--line-soft);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    position: relative;
+    cursor: pointer;
+  }
+  .card.pending {
+    border-style: dashed;
+    background: transparent;
+    opacity: 0.85;
+  }
+  .card-top { display: flex; align-items: flex-start; gap: 12px; }
+  .waypoint {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--pine);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 0 var(--pine-dark);
+  }
+  .card.pending .waypoint { background: var(--line); box-shadow: none; color: var(--ink-soft); }
+  .card-title-wrap { flex: 1; min-width: 0; }
+  .card-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; line-height: 1.25; }
+  .card-comune { font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+  .pending-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    border: 1px dashed var(--line);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    border: none;
+    background: var(--paper-dim);
+    color: var(--ink-soft);
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .icon-btn:hover { background: var(--line-soft); }
+  .icon-btn.danger:hover { background: var(--red); color: var(--paper); }
+
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--paper-dim);
+    color: var(--ink-soft);
+  }
+  .tag.cost-free { color: var(--pine-dark); background: #DCE6DD; }
+  .tag.weather { color: var(--heather-dark); background: #E9E1EC; }
+
+  .card-detail {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    display: none;
+  }
+  .card.open .card-detail { display: block; }
+  .card-detail a { color: var(--pine-dark); font-weight: 600; }
+  .card-note-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 3px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  footer { text-align: center; padding: 20px; font-size: 11px; color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- FAB ---------- */
+  .fab {
+    position: fixed;
+    right: 20px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--pine);
+    color: var(--paper);
+    border: none;
+    font-size: 26px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .subtitle { font-size: 13px; }
+    .surprise-btn { font-size: 16px; padding: 14px 16px; }
+  }
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42,36,32,0.5);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-panel {
+    background: var(--paper);
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; }
+  .modal-close { background: none; border: none; font-size: 20px; color: var(--ink-soft); cursor: pointer; }
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+  }
+  .field textarea { min-height: 64px; resize: vertical; }
+  .field-row { display: flex; gap: 10px; }
+  .field-row .field { flex: 1; }
+  .section-divider {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--heather-dark);
+    margin: 18px 0 8px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--pine); color: var(--paper); }
+  .btn-secondary { background: var(--paper-dim); color: var(--ink); }
+  .btn-danger { background: transparent; color: var(--red); border: 1.5px solid var(--red); flex: 0 0 auto; padding: 12px 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-toggle">
+    <button class="lang-btn" id="langIt" onclick="setLang('it')">IT</button>
+    <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="header-inner">
+    <div class="eyebrow" id="t-eyebrow">Kempen &amp; dintorni · gita del giorno</div>
+    <h1 id="t-title">Cosa facciamo oggi?</h1>
+    <div class="subtitle" id="t-subtitle">La lista di attività per famiglia, con filtri per trovare la gita giusta in base a meteo, età e voglia del momento.</div>
+    <div class="progress-line">
+      <span id="progressText">19 / 96 completate</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="surprise-wrap">
+  <button class="surprise-btn" id="surpriseBtn">
+    <span class="surprise-icon">🧭</span>
+    <span>
+      <span id="t-surprise">Sorprendimi</span>
+      <span class="surprise-sub" id="t-surprise-sub">Pesca un'attività tra quelle filtrate</span>
+    </span>
+  </button>
+</div>
+
+<div class="filters">
+  <div class="filter-label" id="t-lbl-cat">Categoria</div>
+  <div class="filter-row" id="catRow"></div>
+  <div class="filter-label" id="t-lbl-io">Indoor / Outdoor</div>
+  <div class="filter-row" id="ioRow"></div>
+  <div class="filter-label" id="t-lbl-weather">Meteo ideale</div>
+  <div class="filter-row" id="weatherRow"></div>
+  <div class="result-count">
+    <span id="resultCount"></span>
+    <button class="add-link-btn" id="t-add-link" onclick="openModal(null)">+ Aggiungi attività</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<button class="fab" id="fabBtn" onclick="openModal(null)" title="Aggiungi attività">+</button>
+
+<footer id="t-footer">Uitstapjes · dati compilati progressivamente · v0 mockup</footer>
+
+<!-- ---------------- MODAL ---------------- -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-title" id="t-modal-title">Nuova attività</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <form id="activityForm" onsubmit="return saveActivity(event)">
+      <input type="hidden" id="f-id">
+
+      <div class="field">
+        <label id="t-f-nome">Nome</label>
+        <input type="text" id="f-nome" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label id="t-f-comune">Comune</label>
+          <input type="text" id="f-comune">
+        </div>
+        <div class="field">
+          <label id="t-f-cat">Categoria</label>
+          <select id="f-cat"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label id="t-f-indirizzo">Indirizzo</label>
+        <input type="text" id="f-indirizzo" placeholder="es. Kabouterstraat 2, 2460 Kasterlee">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="t-f-km">Km / durata</label>
+          <input type="text" id="f-km" placeholder="es. 2,5 km">
+        </div>
+        <div class="field">
+          <label id="t-f-eta">Età consigliata</label>
+          <input type="text" id="f-eta" placeholder="es. 3-8 anni">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="t-f-costo">Costo</label>
+          <input type="text" id="f-costo" placeholder="es. gratis">
+        </div>
+        <div class="field">
+          <label id="t-f-io">Indoor / Outdoor</label>
+          <select id="f-io">
+            <option value="">—</option>
+            <option value="outdoor">Outdoor</option>
+            <option value="indoor">Indoor</option>
+            <option value="misto">Misto / Mixed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="t-f-meteo">Meteo ideale</label>
+        <select id="f-meteo">
+          <option value="">—</option>
+          <option value="sole">Sole / Sunny</option>
+          <option value="qualsiasi">Qualsiasi / Any weather</option>
+          <option value="asciutto">Asciutto / Dry days</option>
+          <option value="caldo">Giorni caldi / Hot days</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="t-f-note">Note pratiche (italiano)</label>
+        <textarea id="f-note"></textarea>
+      </div>
+      <div class="field">
+        <label id="t-f-link">Link sito ufficiale</label>
+        <input type="url" id="f-link" placeholder="https://...">
+      </div>
+
+      <div class="section-divider" id="t-section-en">Versione inglese (opzionale)</div>
+      <div class="field-row">
+        <div class="field">
+          <label id="t-f-eta-en">Età (EN)</label>
+          <input type="text" id="f-eta-en" placeholder="e.g. 3-8 years">
+        </div>
+        <div class="field">
+          <label id="t-f-costo-en">Costo (EN)</label>
+          <input type="text" id="f-costo-en" placeholder="e.g. free">
+        </div>
+      </div>
+      <div class="field">
+        <label id="t-f-note-en">Note (EN)</label>
+        <textarea id="f-note-en"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="deleteBtn" onclick="deleteCurrentActivity()" style="display:none;">🗑️</button>
+        <button type="button" class="btn btn-secondary" id="t-btn-cancel" onclick="closeModal()">Annulla</button>
+        <button type="submit" class="btn btn-primary" id="t-btn-save">Salva</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ===================================================================
+// DATA
+// ===================================================================
+const CATS = {
+  'wandelingen': {icon:'🥾', it:'Wandelingen', en:'Walking trails'},
+  'fuori-attivita': {icon:'🌳', it:'Fuori attività', en:'Outdoor activities'},
+  'attivita-dentro': {icon:'🏛️', it:'Attività dentro', en:'Indoor activities'},
+  'horeca': {icon:'🍽️', it:'Horeca', en:'Food & drink'},
+  'lontano-be': {icon:'🎢', it:'Lontano BE', en:'Farther away (BE)'},
+  'lontano-nl': {icon:'🇳🇱', it:'Lontano NL', en:'Farther away (NL)'},
+};
+
+// baked-in default activities (id assigned below). completato = scheda arricchita.
+const DEFAULT_ACTIVITIES = [
+// ===== WANDELINGEN (completate) =====
+{nome:"Kabouterberg", comune:"Kasterlee", indirizzo:"Kabouterstraat, 2460 Kasterlee", cat:"wandelingen", completato:true, km:"1,5 km", eta:"3-7 anni", costo:"gratis", io:"outdoor", meteo:"sole", note:"Bosco tematico con doolhof, sabbia e podio. Narrazione guidata a pagamento (5€/bambino, prenotazione 48h prima). Terreno sabbioso, sconsigliato passeggino.", link:"https://www.visitkasterlee.be/thema/1742/kabouterberg",
+  eta_en:"3-7 years", costo_en:"free (guided storytelling €5)", note_en:"Themed forest with a maze, sand dunes and a stage. Guided storytelling available for a fee (€5/child, book 48h ahead). Sandy terrain — not stroller-friendly, a baby carrier works better."},
+{nome:"Totterpad", comune:"Meerhout", indirizzo:"Watermolen 8, 2450 Meerhout", cat:"wandelingen", completato:true, km:"1,6-2 km", eta:"3-12 anni", costo:"gratis", io:"outdoor", meteo:"asciutto", note:"Percorso avventura con Bernard il castoro: ponte di tronchi, nido, tunnel di salici. Serve calzatura robusta, non passeggino.", link:"https://www.natuurpunt.be/afdelingen/bezoekerscentrum-grote-netewoud/totterpad",
+  eta_en:"3-12 years", costo_en:"free", note_en:"Adventure trail with Bernard the Beaver: log bridge, bird's nest, willow tunnel. Sturdy shoes needed, not stroller-friendly."},
+{nome:"Krak de Tak", comune:"Mol (Zilvermeer)", cat:"wandelingen", completato:true, km:"2,5 km", eta:"tutte, ideale <12", costo:"ingresso Zilvermeer a pagamento", io:"outdoor", meteo:"sole", note:"Percorso avventura nel dominio Zilvermeer, combinabile con spiaggia e parco giochi. Buggy robusto ok. Verificare disponibilità attuale.", link:"https://www.kempen.be/route/krakketakketocht",
+  eta_en:"all ages, best <12", costo_en:"Zilvermeer entrance fee applies", note_en:"Adventure trail inside the Zilvermeer estate, combine with the beach and playground. Works with a sturdy buggy. Worth checking it's still running on-site."},
+{nome:"Stoertoer", comune:"Mol (Galbergen)", indirizzo:"Don Boscostraat 34, 2400 Mol", cat:"wandelingen", completato:true, km:"3 km", eta:"3-12 anni", costo:"gratis", io:"outdoor", meteo:"sole", note:"Beleefwandeling con ostacoli naturali in legno, zorgboerderij con animali nelle vicinanze. Non adatto a passeggino.", link:"https://www.visitmol.be/zien-beleven/stoertoer",
+  eta_en:"3-12 years", costo_en:"free", note_en:"Playful trail with natural wooden obstacles; a care farm with animals sits nearby. Not stroller-friendly."},
+{nome:"Stoeberpad", comune:"Oud-Turnhout (De Liereman)", cat:"wandelingen", completato:true, km:"1,2 km", eta:"tutte", costo:"gratis", io:"outdoor", meteo:"sole", note:"9 elementi di gioco ispirati agli animali del bosco. Booklet 'Bo op avontuur' a 0,50€.", link:"https://www.visitoud-turnhout.be/beleven/op-kindermaat/natuurbeleefpad-stoeberpad-en-meer-in-landschap-de-liereman",
+  eta_en:"all ages", costo_en:"free", note_en:"9 play elements inspired by forest animals. Booklet 'Bo op avontuur' available for €0.50."},
+{nome:"Hekselienpad", comune:"Retie", indirizzo:"Watermolen, 2470 Retie", cat:"wandelingen", completato:true, km:"2,5-2,7 km", eta:"piccoli", costo:"gratis (booklet 3€)", io:"outdoor", meteo:"sole", note:"Percorso a tema strega (Hekselien) con ponticelli e prato. Non adatto a passeggino, plankenpad talvolta in cattive condizioni.", link:"https://www.retie.be/hekselienpad",
+  eta_en:"young children", costo_en:"free (booklet €3)", note_en:"Witch-themed trail (Hekselien) with small bridges and meadows. Not stroller-friendly; boardwalk sometimes in rough shape."},
+{nome:"Grave Ravenpad", comune:"Ravels", indirizzo:"Jachtweg 27, 2380 Ravels", cat:"wandelingen", completato:true, km:"2,5 km", eta:"0-6 anni", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"10 tappe con storia di folklore Kempense. Adatto a passeggino robusto o bolderkar (prestito gratuito la domenica).", link:"https://www.ravels.be/Het-Grave-Ravenpad",
+  eta_en:"0-6 years", costo_en:"free", note_en:"10 storytelling stops based on local Kempen folklore. Fine with a sturdy stroller or the free bolderkar (loan available on Sundays)."},
+{nome:"Pagadderpad", comune:"Dessel", indirizzo:"Sas 4-Toren, 2480 Dessel", cat:"wandelingen", completato:true, km:"2,5-3 km", eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Beweegpad con percorso sull'acqua, ora anche blotevoetenpad (percorso scalzi). Adatto a passeggino.", link:"https://www.dessel.be/pagadderpad",
+  eta_en:"all ages", costo_en:"free", note_en:"Movement trail with a water crossing, now extended with a barefoot path. Stroller-friendly."},
+{nome:"Gravinnekespad", comune:"Westerlo", indirizzo:"Papedreef 1, 2260 Westerlo", cat:"wandelingen", completato:true, km:"~2 km", eta:"3-10 anni", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Elementi in legno nel bosco della Beeltjens, adatto a passeggino. Vicino a ostello Boswachtershuis.", link:"https://www.toerismewesterlo.be/gravinnekespad",
+  eta_en:"3-10 years", costo_en:"free", note_en:"Wooden play elements through the Beeltjens forest, stroller-friendly. Right next to the Boswachtershuis hostel."},
+{nome:"Eekhoorntjespad", comune:"Kasterlee", indirizzo:"parking Witte Bergen, Diestweg, 2460 Kasterlee", cat:"wandelingen", completato:true, km:"~1-2 km", eta:"3-8 anni", costo:"gratis (booklet 2€)", io:"outdoor", meteo:"qualsiasi", note:"Segui Ed lo scoiattolo: nido gigante, tana di coniglio. Terreno collinoso non asfaltato.", link:"https://www.kasterlee.be/activiteiten/detail/652/eekhoorntjespad-wandeling",
+  eta_en:"3-8 years", costo_en:"free (booklet €2)", note_en:"Follow Ed the Squirrel: a giant nest, a rabbit burrow. Hilly, unpaved terrain."},
+{nome:"Ruige Ridderpad", comune:"Grobbendonk", indirizzo:"hoek Vaartstraat/Troon, 2280 Grobbendonk", cat:"wandelingen", completato:true, km:"1,5 km", eta:"6-12 anni", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Nuovo (2025), tema medievale lungo la Kleine Nete fino alla Kasteelhoeve, ponte avventuroso.", link:"https://www.grobbendonk.be/producten/detail/7110/het-ruige-ridderpad",
+  eta_en:"6-12 years", costo_en:"free", note_en:"New in 2025, a medieval theme along the Kleine Nete river to the Kasteelhoeve, with an adventurous bridge crossing."},
+{nome:"Nonnekespad", comune:"Wuustwezel (Gooreind)", indirizzo:"Bredabaan 735, 2990 Wuustwezel", cat:"wandelingen", completato:true, km:"~2 km", eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Ex dominio delle suore Francescane, con pali sonori sulla storia del luogo e elementi di gioco.", link:"https://www.wuustwezel.be/nonnekespad",
+  eta_en:"all ages", costo_en:"free", note_en:"Former convent grounds with audio posts about local history plus play elements."},
+{nome:"Speurpad", comune:"Malle (Oostmalle)", indirizzo:"Kasteeldreef, 2390 Oostmalle", cat:"wandelingen", completato:true, km:"3,5 km", eta:"piccoli", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Caccia alle 14 sagome di animali nel parco del castello de Renesse. Percorso adatto a passeggino/rolstoel.", link:"https://www.toerisme-malle.be/speurpad",
+  eta_en:"young children", costo_en:"free", note_en:"Hunt for 14 animal silhouettes in the grounds of Renesse Castle. Stroller/wheelchair-friendly route."},
+
+// ===== FUORI ATTIVITA (completate) =====
+{nome:"Arboretum", comune:"Kalmthout", indirizzo:"Heuvel 8, 2920 Kalmthout", cat:"fuori-attivita", completato:true, km:null, eta:"tutte (gratis <12)", costo:"~7€ adulti", io:"outdoor", meteo:"sole", note:"Giardino botanico con percorso boomstammen, cerca-tesori nelle vacanze scolastiche. Passeggino ok, no bici bambini.", link:"https://www.arboretumkalmthout.be",
+  eta_en:"all ages (free <12)", costo_en:"~€7 adults", note_en:"Botanical garden with a log-walk trail, treasure hunts during school holidays. Stroller OK, no kids' bikes allowed."},
+{nome:"Park Brasschaat", comune:"Brasschaat", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Parco comunale con cervi e capre, parco giochi, minigolf, vicino al ristorante Melkerij.", link:"https://www.beleefbrasschaat.be/met-kinderen/speeltuinen",
+  eta_en:"all ages", costo_en:"free", note_en:"Municipal park with deer and goats, a playground, minigolf, right next to the Melkerij restaurant."},
+{nome:"Boerderij Veldstraat", comune:"Brecht", indirizzo:"Veldstraat 147, 2960 Brecht", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis (extra a pagamento)", io:"outdoor", meteo:"qualsiasi", note:"Fattoria didattica con animali, boerengolf, colazione contadina la domenica. Aperta mer/sab/dom 13-18.", link:"https://www.kinderboerderijdeveldstraat.be",
+  eta_en:"all ages", costo_en:"free (extras paid)", note_en:"Petting farm with animals, boerengolf, and a farmer's breakfast on Sundays. Open Wed/Sat/Sun 1-6pm."},
+{nome:"Park Spoor Noord", comune:"Antwerpen", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"caldo", note:"Grande parco urbano con fontane gioco, skatepark, zomerbar Bar Noord con terrazza.", link:"https://www.antwerpen.be",
+  eta_en:"all ages", costo_en:"free", note_en:"Large urban park with splash fountains, a skatepark, and the Bar Noord summer bar with a terrace."},
+{nome:"De Tovertuin", comune:"Hoogerheide (NL)", cat:"fuori-attivita", completato:true, km:null, eta:"0-8 anni", costo:"a pagamento (parco a giornata)", io:"misto", meteo:"qualsiasi", note:"Parco a tema Woezel & Pip, 25+ attrazioni, area indoor 3000mq + piscina Plons.", link:"https://www.avonturenparkdetovertuin.nl",
+  eta_en:"0-8 years", costo_en:"paid (day-park ticket)", note_en:"Woezel & Pip themed park, 25+ attractions, a 3,000sqm indoor area plus the Plons pool."},
+{nome:"'t Struisvogelnest", comune:"Lier", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Fattoria con struzzi, alpaca, area gioco a piedi nudi (blotevoetentuin), pancake sul posto.", link:"https://www.tstruisvogelnest.be",
+  eta_en:"all ages", costo_en:"free", note_en:"Farm with ostriches and alpacas, a barefoot play area, pancakes on site."},
+
+// ===== FUORI ATTIVITA (completate, seconda tornata) =====
+{nome:"Karrenmuseum", comune:"Essen", indirizzo:"Moerkantsebaan 52, 2910 Essen", cat:"fuori-attivita", completato:true, km:null, eta:"tutte (meno adatto ai piccolissimi)", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Museo interattivo di carri e carrozze storiche, workshop fabbro/falegname, audioguida. Riconosciuto ufficialmente 'a misura di bambino' (museumPASSmusées).", link:"https://www.karrenmuseum.be",
+  eta_en:"all ages (less suited to toddlers)", costo_en:"paid", note_en:"Interactive museum of historic carts and carriages, blacksmith/carpentry workshops, audio guide. Officially recognised as kid-friendly (museumPASSmusées)."},
+{nome:"Lilse Bergen", comune:"Lille (Gierle)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"Laghetto balneabile poco profondo, parco giochi enorme, minigolf, go-cart, arrampicata, campeggio 4 stelle.", link:"https://www.delilsebergen.be",
+  eta_en:"all ages", costo_en:"paid", note_en:"Shallow swimming lake, huge playground, minigolf, go-karts, climbing park, 4-star campsite."},
+{nome:"Zoo Antwerpen", comune:"Antwerpen", cat:"fuori-attivita", completato:true, km:null, eta:"tutte (gratis <3)", costo:"~27,50-38,50€ secondo il giorno", io:"misto", meteo:"qualsiasi", note:"Prezzi variabili per data, meglio prenotare online. Parco giochi vicino ai leoni. Combinabile con abbonamento che include anche Planckendael.", link:"https://www.zooantwerpen.be",
+  eta_en:"all ages (free <3)", costo_en:"~€27.50-38.50 depending on date", note_en:"Prices vary by date, best to book online. Playground near the lions. A season pass also covers Planckendael."},
+{nome:"Schelde boten", comune:"Antwerpen", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"da 8€ (rondvaart breve)", io:"outdoor", meteo:"qualsiasi", note:"Giri in barca sulla Schelda/porto. La 'Pannenkoekenboot' (pancake boat, ~32,50€, 2h) è l'opzione più adatta ai bambini, pancake illimitati a bordo.", link:"https://www.flandria.nu",
+  eta_en:"all ages", costo_en:"from €8 (short rondvaart)", note_en:"Boat trips on the Scheldt/harbour. The 'Pannenkoekenboot' (pancake boat, ~€32.50, 2h) is the most kid-friendly option, with unlimited pancakes on board."},
+{nome:"Boekenbergpark", comune:"Deurne (Antwerpen)", cat:"fuori-attivita", completato:true, km:null, eta:"6+ per il laghetto balneabile", costo:"gratis", io:"outdoor", meteo:"sole", note:"Parco giochi e laghetto balneabile ecologico, adatto a bambini più grandi senza paura dell'altezza.", link:null,
+  eta_en:"6+ for the swimming pond", costo_en:"free", note_en:"Playground and an ecological swimming pond, best for older kids without a fear of heights."},
+{nome:"Rivierenhof", comune:"Deurne (Antwerpen)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Grande parco provinciale con kinderboerderij (aperta dom-gio 13-17), parco giochi fiabesco, sprookjeshuis, campi sportivi.", link:"https://www.antwerpen.be/info/52d5052839d8a6ec798b4c17/rivierenhof",
+  eta_en:"all ages", costo_en:"free", note_en:"Large provincial park with a petting farm (open Sun-Thu 1-5pm), fairytale playground, storybook house, sports fields."},
+{nome:"Kinderboerderij Wilrijk", comune:"Antwerpen (Wilrijk)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Fattoria didattica gratuita in fase di rilancio (progetto 'kinderboerderij 2.0'), animali e workshop educativi.", link:"https://kinderboerderij-wilrijk.be",
+  eta_en:"all ages", costo_en:"free", note_en:"Free petting farm currently being relaunched ('kinderboerderij 2.0' project), with animals and educational workshops."},
+{nome:"Trollenbos", comune:"Boom (De Schorre)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"7 troll giganti in legno nascosti nel domino De Schorre: cercarli trasforma la passeggiata in un'avventura. Il dominio ha anche parchi giochi e acqua.", link:null,
+  eta_en:"all ages", costo_en:"free", note_en:"7 giant wooden trolls hidden in the De Schorre estate: hunting for them turns the walk into an adventure. The estate also has playgrounds and water."},
+{nome:"Domein het Leen", comune:"Eeklo (Meetjesland)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis (arboretum incluso)", io:"outdoor", meteo:"qualsiasi", note:"36km di sentieri (alcuni per passeggino/rolstoel), Kabouterpad e Elfenpad a tema, speelbos, arboretum con 7000+ alberi, brasserie sul posto.", link:"https://www.meetjesland.be/provinciaal-domein-het-leen",
+  eta_en:"all ages", costo_en:"free (arboretum included)", note_en:"36km of trails (some stroller/wheelchair-friendly), themed Kabouterpad and Elfenpad, play forest, arboretum with 7,000+ trees, on-site brasserie."},
+{nome:"Domein Puyenbroeck", comune:"Wachtebeke", cat:"fuori-attivita", completato:true, km:null, eta:"dai 2 anni", costo:"dominio gratis (piscina/minigolf a pagamento)", io:"misto", meteo:"qualsiasi", note:"Parco giochi enorme, treno e barche, minigolf, MOLA (museo dei mulini interattivo), fattoria di animali, piscina.", link:"https://www.waasland.be/provinciaal-domein-puyenbroeck",
+  eta_en:"from 2 years", costo_en:"grounds free (pool/minigolf paid)", note_en:"Huge playground, a little train and boats, minigolf, MOLA (interactive windmill museum), a farm animal park, swimming pool."},
+{nome:"Provinciedomein Huizingen", comune:"Beersel", cat:"fuori-attivita", completato:true, km:null, eta:"tutte, parchi giochi divisi per età (<8 / 8-14)", costo:"2,50-4€ (apr-set)", io:"misto", meteo:"qualsiasi", note:"Parchi giochi a tema per fascia d'età, piscina all'aperto riscaldata, rotstuin, dierenpark, barche a remi, trenino turistico.", link:"https://www.vlaamsbrabant.be/nl/vrije-tijd-en-toerisme/provinciedomein-huizingen",
+  eta_en:"all ages, playgrounds split by age (<8 / 8-14)", costo_en:"€2.50-4 (Apr-Sep)", note_en:"Age-specific themed playgrounds, heated outdoor pool, rock garden, small animal park, rowing boats, tourist train."},
+{nome:"Planckendael", comune:"Mechelen (Muizen)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"a pagamento (combinabile con Zoo Antwerpen)", io:"misto", meteo:"qualsiasi", note:"Zoo con ampia zona giochi separata per i bambini, rinoceronti, bisonti, giraffe. Buggy/bolderkar a noleggio.", link:"https://www.planckendael.be",
+  eta_en:"all ages", costo_en:"paid (combinable with Zoo Antwerpen)", note_en:"Zoo with a large separate play area for kids, rhinos, bison, giraffes. Buggy/bolderkar rental available."},
+{nome:"Stoomgroep Turnhout", comune:"Turnhout", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"da verificare", io:"outdoor", meteo:"qualsiasi", note:"Associazione di ferrovia a vapore, aperta sab/dom pomeriggio (13-18) secondo il calendario originale. Da verificare orari aggiornati sul sito.", link:"https://www.stoomgroep.be",
+  eta_en:"all ages", costo_en:"to verify", note_en:"Steam railway association, open Sat/Sun afternoons (1-6pm) per the original note. Worth checking current hours on the site."},
+{nome:"De Brielmeersen", comune:"Deinze", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Dominio verde con pony, cervi, minigolf, grande parco giochi gratuito, cafetaria De Brielschuur.", link:null,
+  eta_en:"all ages", costo_en:"free", note_en:"Green estate with ponies, deer, minigolf, a large free playground, De Brielschuur cafeteria."},
+{nome:"De Gavers", comune:"Geraardsbergen", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"dominio gratis (Gaversbad/speeldorp a pagamento)", io:"misto", meteo:"qualsiasi", note:"Laghetto con spiaggia, speeldorp per bambini, piscina coperta Gaversbad con scivolo, go-cart, minigolf.", link:"https://www.geraardsbergen.be/activiteiten/detail/188/provinciaal-domein-de-gavers",
+  eta_en:"all ages", costo_en:"grounds free (Gaversbad/play village paid)", note_en:"Lake with a beach, kids' play village, indoor Gaversbad pool with a slide, go-karts, minigolf."},
+{nome:"Kasteel van Gaasbeek", comune:"Lennik", indirizzo:"Kasteelstraat 40, 1750 Gaasbeek", cat:"fuori-attivita", completato:true, km:null, eta:"dai 5 anni per il tour, doe-boekje dai 4", costo:"bambini <18 gratis, adulti a pagamento", io:"misto", meteo:"qualsiasi", note:"Castello-museo con doe-boekje per famiglie e Family Days il primo mercoledì del mese. Passeggino non ammesso dentro, ma custodito all'ingresso.", link:"https://www.kasteelvangaasbeek.be",
+  eta_en:"from 5 years for the tour, activity booklet from age 4", costo_en:"kids under 18 free, adults paid", note_en:"Castle-museum with a family activity booklet and Family Days on the first Wednesday of the month. Strollers not allowed inside but can be safely left at the entrance."},
+{nome:"Kinderboerderij Bollekeshoef", comune:"Heist-op-den-Berg (Zonderschot)", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"da verificare", io:"outdoor", meteo:"qualsiasi", note:"Fattoria con animali, parco giochi a tema western, sabbia/acqua, trampolino gonfiabile, brasserie sul posto. Recentemente rinnovata.", link:"https://www.kinderboerderijdebollekeshoef.be",
+  eta_en:"all ages", costo_en:"to verify", note_en:"Farm with animals, a western-themed playground, sand/water play, an inflatable trampoline, on-site brasserie. Recently renovated."},
+{nome:"De Averegten", comune:"Heist-op-den-Berg", indirizzo:"Boonmarkt 12, 2220 Heist-op-den-Berg", cat:"fuori-attivita", completato:true, km:null, eta:"6-11 anni per Hobbeldonk", costo:"gratis", io:"outdoor", meteo:"caldo", note:"Natuurspeelplaats 'Hobbeldonk': sabbia, acqua (non balneabile, fino alle ginocchia), tronchi, capanne di salice. Parco giochi classico + dierenpark + taverna Het Boshuis.", link:"https://www.provincieantwerpen.be/aanbod/dvt/averegten/speciaal-voor-kinderen.html",
+  eta_en:"6-11 years for Hobbeldonk", costo_en:"free", note_en:"'Hobbeldonk' nature play area: sand, water (not for swimming, knee-deep only), logs, willow huts. Plus a classic playground, small animal park, and Het Boshuis tavern."},
+{nome:"Barelhoeve", comune:"Bornem", indirizzo:"Barelstraat 183, 2880 Bornem", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"gratis", io:"outdoor", meteo:"qualsiasi", note:"Fattoria comunale gratuita dal 1974, percorso storia 'Lowieke' di 1,5km lungo 16 stalle, rijstpap e gelato fatti in casa in vendita.", link:"https://www.barelhoeve.be",
+  eta_en:"all ages", costo_en:"free", note_en:"Free municipal farm since 1974, 1.5km 'Lowieke' storytelling route past 16 barns, homemade rice pudding and ice cream for sale."},
+{nome:"Japanse Tuin Hasselt", comune:"Hasselt", cat:"fuori-attivita", completato:true, km:null, eta:"tutte", costo:"a pagamento (stagionale)", io:"outdoor", meteo:"sole", note:"Il più grande giardino giapponese d'Europa (2,5 ha), spettacolare durante la fioritura dei ciliegi (aprile).", link:"https://japansetuin.hasselt.be",
+  eta_en:"all ages", costo_en:"paid (seasonal)", note_en:"The largest Japanese garden in Europe (2.5 ha), spectacular during cherry blossom season (April)."},
+{nome:"Lekker koeike", cat:"fuori-attivita", completato:true, comune:null, eta:"tutte", costo:"da verificare", io:"outdoor", meteo:"qualsiasi", note:"Nome probabilmente riferito a una piccola fattoria/gelateria locale — non trovato con certezza online. Verificare comune e orari sul posto o chiedere in zona.",
+  eta_en:"all ages", costo_en:"to verify", note_en:"Name likely refers to a small local farm/ice-cream spot — not confidently found online. Verify town and hours locally."},
+{nome:"Hof pop Zeeland", cat:"fuori-attivita", completato:true, comune:"Zeeland (NL)", eta:"tutte", costo:"da verificare", io:"outdoor", meteo:"qualsiasi", note:"Probabile fattoria/dominio nella provincia olandese della Zeeland. Nome non confermato con certezza online, verificare indirizzo esatto.",
+  eta_en:"all ages", costo_en:"to verify", note_en:"Likely a farm/estate in the Dutch province of Zeeland. Name not confidently confirmed online, verify the exact address."},
+
+// ===== ATTIVITA DENTRO (completate) =====
+{nome:"Suske en Wiske Museum", comune:"Kalmthout", indirizzo:"Beauvoislaan 98, 2920 Kalmthout", cat:"attivita-dentro", completato:true, km:null, eta:"6-12 anni (adatto anche 3-6)", costo:"~17€ adulti, ~12€ bambini", io:"indoor", meteo:"qualsiasi", note:"Museo interattivo dedicato al fumetto belga, 'Striptoer' guidato di 2h per creare il proprio fumetto. Gestito da Robotland dal 2025.", link:"https://www.suskeenwiskemuseum.be",
+  eta_en:"6-12 years (also works for 3-6)", costo_en:"~€17 adults, ~€12 kids", note_en:"Interactive museum dedicated to the Belgian comic, a guided 2h 'Striptoer' to create your own comic strip. Run by Robotland since 2025."},
+{nome:"Jobland", comune:"Brecht", cat:"attivita-dentro", completato:true, km:null, eta:"1-7 anni", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Piccolo parco giochi indoor a tema ('Jobke en de reus'), animazione e teatro, ideale per i più piccoli. Chiuso in estate (1 lug-1 set).", link:"https://www.jobland.be",
+  eta_en:"1-7 years", costo_en:"paid", note_en:"Small indoor playground themed around 'Jobke en de reus', animation and theatre, ideal for toddlers. Closed in summer (Jul 1-Sep 1)."},
+{nome:"MAS", comune:"Antwerpen", cat:"attivita-dentro", completato:true, km:null, eta:"tutte (gratis <12, buggytour 1,5-3 anni)", costo:"gratis <12, a pagamento adulti", io:"indoor", meteo:"qualsiasi", note:"Museo sullo Stroom con caccia al tesoro 'Kapitein MASsimiliaan', tour in passeggino per i più piccoli, terrazza panoramica gratuita.", link:null,
+  eta_en:"all ages (free <12, buggy tour 1.5-3yo)", costo_en:"free <12, paid for adults", note_en:"Museum on the Stroom with a 'Captain MASsimiliaan' treasure hunt, buggy tours for toddlers, free panoramic rooftop terrace."},
+{nome:"Red Star Line", comune:"Antwerpen", cat:"attivita-dentro", completato:true, km:null, eta:"tutte (gratis <12)", costo:"gratis <12, ~8€ adulti", io:"indoor", meteo:"qualsiasi", note:"Museo dell'emigrazione con valigie tematiche da esplorare, buggytour per i più piccoli, tour narrati la prima domenica del mese.", link:"https://redstarline.be",
+  eta_en:"all ages (free <12)", costo_en:"free <12, ~€8 adults", note_en:"Emigration museum with themed suitcases to explore, buggy tours for toddlers, storytelling tours on the first Sunday of the month."},
+{nome:"Fotomuseum (FOMU)", comune:"Antwerpen", cat:"attivita-dentro", completato:true, km:null, eta:"più adatto a bambini più grandi", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Museo di fotografia storica e contemporanea, mostre a rotazione. Meno orientato ai bambini piccoli rispetto ad altri musei della lista.", link:null,
+  eta_en:"more suited to older kids", costo_en:"paid", note_en:"Historical and contemporary photography museum, rotating exhibitions. Less geared to young children than other museums on this list."},
+{nome:"Poppentheater Jojo", comune:"Antwerpen (Borgerhout)", indirizzo:"Sterlingerstraat 54, 2140 Borgerhout", cat:"attivita-dentro", completato:true, km:null, eta:"dai 4 anni", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Teatro di burattini tradizionale attivo da quasi 40 anni, chiuso in estate.", link:"https://www.poppentheaterjojo.be",
+  eta_en:"from 4 years", costo_en:"paid", note_en:"Traditional puppet theatre running for almost 40 years, closed during summer."},
+{nome:"Technopolis", comune:"Mechelen", cat:"attivita-dentro", completato:true, km:null, eta:"dai 4 anni (aree per ogni fascia)", costo:"a pagamento (online più economico)", io:"indoor", meteo:"qualsiasi", note:"Science center interattivo, Kinder-Doe-Centrum per i più piccoli, Doolhoofd per bimbi in età scolare, Doe-tuin esterna quando c'è il sole.", link:"https://www.technopolis.be",
+  eta_en:"from 4 years (zones for each age)", costo_en:"paid (cheaper online)", note_en:"Interactive science centre, a Kids' Discovery Centre for toddlers, Doolhoofd for school-age kids, an outdoor Doe-tuin for sunny days."},
+{nome:"Hidrodoe", comune:"Herentals", cat:"attivita-dentro", completato:true, km:null, eta:"3-14 anni (gratis <3)", costo:"~9-11€", io:"misto", meteo:"qualsiasi", note:"Centro interattivo sull'acqua nel Netepark, area giochi esterna in estate, cinema 4D, chiuso mercoledì e sabato (tranne lug-ago).", link:"https://www.hidrodoe.be",
+  eta_en:"3-14 years (free <3)", costo_en:"~€9-11", note_en:"Interactive water centre in the Netepark, outdoor play area in summer, 4D cinema, closed Wednesdays and Saturdays (except Jul-Aug)."},
+{nome:"Meise plantentuin", comune:"Meise", cat:"attivita-dentro", completato:true, km:null, eta:"tutte", costo:"~7€ adulti, 1€ dai 6 ai 17 anni", io:"misto", meteo:"qualsiasi", note:"92 ettari, 20.000 specie di piante, speelbos e blotevoetenpad per i bambini, serre tropicali (Plantenpaleis).", link:"https://www.plantentuinmeise.be",
+  eta_en:"all ages", costo_en:"~€7 adults, €1 age 6-17", note_en:"92 hectares, 20,000 plant species, a play forest and barefoot path for kids, tropical greenhouses (Plantenpaleis)."},
+{nome:"Peutercinema", cat:"attivita-dentro", completato:true, comune:null, eta:"1-4 anni", costo:"biglietto cinema", io:"indoor", meteo:"qualsiasi", note:"Proiezioni pensate per i più piccoli (luci soffuse, volume basso, si può muoversi in sala), spesso organizzate da cinema locali (es. Kinepolis) in orari specifici. Verificare il programma del cinema più vicino.",
+  eta_en:"1-4 years", costo_en:"cinema ticket", note_en:"Screenings designed for toddlers (dim lights, low volume, free movement allowed), often run by local cinemas (e.g. Kinepolis) at set times. Check your nearest cinema's schedule."},
+{nome:"Design Museum Brussels (ADAM)", comune:"Bruxelles (Laeken)", cat:"attivita-dentro", completato:true, eta:"più adatto a bambini più grandi", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Museo del design vicino all'Atomium, con collezione di plastica anni '50-'70. Meno pensato per i piccolissimi, interessante per bambini più grandi e adulti.", link:null,
+  eta_en:"more suited to older kids", costo_en:"paid", note_en:"Design museum near the Atomium, with a 1950s-70s plastics collection. Less geared to toddlers, more interesting for older kids and adults."},
+{nome:"Speelgoedmuseum Mechelen", comune:"Mechelen", cat:"attivita-dentro", completato:true, eta:"tutte", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Museo del giocattolo con collezioni storiche e aree gioco, spesso citato tra le tappe kid-friendly di Mechelen insieme a Technopolis.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Toy museum with historic collections and play areas, often mentioned among Mechelen's kid-friendly stops alongside Technopolis."},
+{nome:"Train World", comune:"Bruxelles (Schaarbeek)", cat:"attivita-dentro", completato:true, eta:"tutte", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Museo ferroviario nella storica stazione di Schaarbeek, locomotive storiche, plastico ferroviario, interessante anche per bambini appassionati di treni.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Railway museum in the historic Schaarbeek station, historic locomotives, a model railway, interesting for train-loving kids too."},
+{nome:"Pause & Play", comune:"Bruxelles (Ixelles)", cat:"attivita-dentro", completato:true, eta:"piccoli", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Concept di caffetteria con area giochi indoor a Ixelles, sul modello degli 'indoor playcafé'. Verificare orari attuali, il concept potrebbe essere cambiato di gestione.", link:null,
+  eta_en:"toddlers", costo_en:"paid", note_en:"Café-with-indoor-playroom concept in Ixelles, along the lines of an 'indoor playcafé'. Check current hours, ownership may have changed."},
+{nome:"Lago Beveren", comune:"Beveren", cat:"attivita-dentro", completato:true, eta:"tutte", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Complesso piscine della catena Lago, con vasca ricreativa e scivoli adatti alle famiglie.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Swimming complex of the Lago chain, with a recreational pool and slides suitable for families."},
+
+// ===== HORECA FUORI (completate) =====
+{nome:"Bar Perron Noord", comune:"Brasschaat", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Brasserie in un ex edificio militare con vista sull'aeroporto militare di Brasschaat, grande terrazza e parco giochi per bambini.", link:"https://perron-noord.be",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Brasserie in a former military building overlooking Brasschaat's military airfield, large terrace and a playground for kids."},
+{nome:"Melkerij", comune:"Brasschaat (Peerdsbos)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Brasserie storica (dal 1920) nel Peerdsbos, terrazza soleggiata, parco giochi ampio e minigolf. Braceri accesi d'inverno.", link:"https://www.melkerij-peerdsbos.be",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Historic brasserie (since 1920) in the Peerdsbos, sunny terrace, large playground and minigolf. Fire braziers lit in winter."},
+{nome:"Oud Antwerpen", comune:"Brasschaat", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Brasserie a Brasschaat (Elisalei 55), stesso gruppo di Perron Noord, con parco giochi nelle vicinanze.", link:null,
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Brasserie in Brasschaat (Elisalei 55), same group as Perron Noord, with a playground nearby."},
+{nome:"Heusche Bollaert", comune:"Putte (NL)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante (100+ tipi pancake)", io:"outdoor", meteo:"qualsiasi", note:"Pannenkoekenrestaurant al confine con la Kalmthoutse Heide, parco giochi adiacente, punto di partenza del percorso 'De Mier' (formiche) per bambini.", link:"https://www.lekkertrappen.be/bedrijven/de-heusche-bollaert/",
+  eta_en:"all ages", costo_en:"restaurant prices (100+ pancake types)", note_en:"Pancake restaurant on the edge of the Kalmthoutse Heide, playground next door, starting point of the kid-friendly 'De Mier' (ants) trail."},
+{nome:"Bakkersmolen", comune:"Essen (Wildert)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Brasserie/ristorante con grande terrazza, parco giochi e trenino per i bambini.", link:null,
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Brasserie/restaurant with a large terrace, a playground and a small train ride for kids."},
+{nome:"Schalienhuis", comune:"Wuustwezel", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Taverne-restaurant kindvriendelijk con ampio terrazzo soleggiato (Oud-Dorpsstraat 38).", link:"https://www.schalienhuis.be",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Kid-friendly tavern-restaurant with a large sunny terrace (Oud-Dorpsstraat 38)."},
+{nome:"Bar Spoor Noord", comune:"Antwerpen (Park Spoor Noord)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi bar/self-service", io:"outdoor", meteo:"caldo", note:"Zomerbar nel Park Spoor Noord, vista su fontane e piscina bassa, pizze fatte in casa, area giochi per bambini.", link:null,
+  eta_en:"all ages", costo_en:"bar/self-service prices", note_en:"Summer bar in Park Spoor Noord, overlooking fountains and a shallow pool, homemade pizzas, a play area for kids."},
+{nome:"Trapisten Westmalle", comune:"Malle", cat:"horeca", completato:true, km:null, eta:"più adatto ad adulti", costo:"prezzi ristorante/degustazione", io:"outdoor", meteo:"qualsiasi", note:"Storica abbazia trappista con birrificio dal 1836. Non specificamente pensata per bambini (focus su birra/degustazione), ma ha terrazza esterna.", link:null,
+  eta_en:"more suited to adults", costo_en:"restaurant/tasting prices", note_en:"Historic Trappist abbey with a brewery dating to 1836. Not specifically geared to kids (the focus is beer/tasting), but it does have an outdoor terrace."},
+{nome:"Speelboerderij Den Scherpenberg", comune:"Rucphen/Schijf (NL)", cat:"horeca", completato:true, km:null, eta:"1-12 anni", costo:"bambini 8€, adulti gratis", io:"misto", meteo:"qualsiasi", note:"Parco giochi indoor+outdoor con animali da fattoria, pony a cavallo, cavi aerei, elementi d'acqua. Cibo semplice (panini, snack).", link:"https://denscherpenberg.nl",
+  eta_en:"1-12 years", costo_en:"kids €8, adults free", note_en:"Indoor+outdoor playground with farm animals, pony rides, zip lines, water elements. Simple food (sandwiches, snacks)."},
+{nome:"Vrouwenhof", comune:"Roosendaal (NL)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"ingresso mar-ott (gratis a cena dopo le 17)", io:"outdoor", meteo:"qualsiasi", note:"Pannenkoekenrestaurant con parco giochi ampio nel centro di Roosendaal, oltre 50 tipi di pancake, abbonamenti disponibili.", link:"https://vrouwenhofroosendaal.nl",
+  eta_en:"all ages", costo_en:"entry fee Mar-Oct (free for dinner after 5pm)", note_en:"Pancake restaurant with a large playground in central Roosendaal, 50+ pancake varieties, season passes available."},
+{nome:"Aardbeienterras", comune:"Rijsbergen (NL)", cat:"horeca", completato:true, km:null, eta:"4-12 anni", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"Fattoria di fragole con raccolta autonoma, parco giochi, percorso a tema fragole, aardbeiengolf, prodotti freschi in vendita.", link:null,
+  eta_en:"4-12 years", costo_en:"paid", note_en:"Strawberry farm with pick-your-own, a playground, a strawberry-themed trail, strawberry-golf, fresh produce for sale."},
+{nome:"De Jonge Johannes", comune:"Serooskerke (Zeeland, NL)", indirizzo:"Vrouwenpolderseweg 55a, 4353 Serooskerke", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"parco giochi gratis, ristorante a pagamento", io:"outdoor", meteo:"qualsiasi", note:"Mulino con pannenkoekenhuis, enorme parco giochi gratuito, mini fattoria, minigolf, labirinto di mais (stagionale), piste per kart a pedali.", link:"https://www.dejongejohannes.nl",
+  eta_en:"all ages", costo_en:"playground free, restaurant paid", note_en:"Windmill with a pancake house, a huge free playground, a small petting farm, minigolf, a corn maze (seasonal), pedal-kart track."},
+{nome:"Cocorico", cat:"horeca", completato:true, comune:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Informazioni non verificate online — probabile brasserie/ristorante con terrazza per famiglie. Verificare comune e servizi sul posto.",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Not confidently verified online — likely a brasserie/restaurant with a family terrace. Verify town and facilities locally."},
+{nome:"L'Arteasan", cat:"horeca", completato:true, comune:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Informazioni non verificate online. Verificare comune, orari e presenza di parco giochi sul posto.",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Not confidently verified online. Verify town, hours and whether it has a playground on-site."},
+{nome:"Loteling", cat:"horeca", completato:true, comune:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"sole", note:"Citato in liste di locali kindvriendelijk con grande parco giochi e terrazza, ma indirizzo non confermato con certezza. Verificare sul posto.",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Mentioned in kid-friendly venue lists with a large playground and terrace, but the address isn't confirmed. Verify locally."},
+{nome:"In de Wandeling", cat:"horeca", completato:true, comune:null, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"qualsiasi", note:"Informazioni non verificate online — nome suggerisce una tappa lungo un percorso di passeggiata. Verificare comune sul posto.",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Not confidently verified online — the name suggests a stop along a walking trail. Verify the town locally."},
+{nome:"'t Appeltje", cat:"horeca", completato:true, comune:"Lille (probabile)", eta:"tutte", costo:"prezzi ristorante/evento", io:"outdoor", meteo:"qualsiasi", note:"Trovata una location eventi con questo nome a Lille (Kempen); non è chiaro se sia lo stesso posto o un ristorante kindvriendelijk separato. Verificare.",
+  eta_en:"all ages", costo_en:"restaurant/event prices", note_en:"Found an event venue with this name in Lille (Kempen); unclear if it's the same place or a separate kid-friendly restaurant. Verify."},
+{nome:"Pannenkoekenbakker Zeeland", comune:"Zeeland (NL)", cat:"horeca", completato:true, eta:"tutte", costo:"prezzi ristorante", io:"outdoor", meteo:"qualsiasi", note:"Probabile pannenkoekenrestaurant in Zeeland, possibilmente lo stesso De Jonge Johannes o un locale simile. Verificare indirizzo esatto.",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Likely a pancake restaurant in Zeeland, possibly the same as De Jonge Johannes or a similar venue. Verify the exact address."},
+
+// ===== HORECA DENTRO (completate) =====
+{nome:"Bar Mariette", comune:"Antwerpen (Sint-Mariaburg-Ekeren)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi bar/lunch", io:"indoor", meteo:"qualsiasi", note:"Considerata la brasserie più kindvriendelijk di Antwerpen: grande sala giochi con giocattoli, cucina all'aperto per il gioco simbolico, giardino esterno.", link:null,
+  eta_en:"all ages", costo_en:"bar/lunch prices", note_en:"Considered the most kid-friendly brasserie in Antwerp: a large play room full of toys, an outdoor play-kitchen, a garden."},
+{nome:"Zelda & Zorro", comune:"Antwerpen (varie sedi)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi bar/brunch", io:"indoor", meteo:"qualsiasi", note:"Concept 'salotto di casa' kidsproof: buffet condiviso, sala giochi separata sorvegliata, ideale per brunch rilassato tra adulti.", link:"https://www.zeldazorro.be",
+  eta_en:"all ages", costo_en:"bar/brunch prices", note_en:"A kid-proof 'living room' concept: shared buffets, a supervised separate play room, ideal for a relaxed adult brunch."},
+{nome:"No Worries", comune:"Antwerpen", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"indoor", meteo:"qualsiasi", note:"Ristorante accogliente con spazio ampio tra i tavoli per il passeggino e un'area giochi per i bambini.", link:null,
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"Cosy restaurant with plenty of space between tables for strollers and a play area for kids."},
+{nome:"Kafee Kadee", comune:"Mechelen", indirizzo:"Keizerstraat 23, 2800 Mechelen", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"prezzi ristorante", io:"indoor", meteo:"qualsiasi", note:"Primo locale della regione pensato specificamente per genitori con bambini piccoli, ampia sala giochi, vicino al museo del giocattolo.", link:"https://www.kafeekadee.be",
+  eta_en:"all ages", costo_en:"restaurant prices", note_en:"The region's first venue specifically designed for parents with young children, a large play room, near the toy museum."},
+{nome:"Quick", comune:"varie sedi (BE)", cat:"horeca", completato:true, km:null, eta:"tutte", costo:"fast food", io:"indoor", meteo:"qualsiasi", note:"Catena fast food belga, alcune sedi hanno un piccolo angolo giochi per bambini. Verificare la sede più vicina.", link:null,
+  eta_en:"all ages", costo_en:"fast food", note_en:"Belgian fast-food chain, some locations have a small kids' play corner. Check your nearest branch."},
+{nome:"Ikea", comune:"Antwerpen/Wilrijk o altre sedi", cat:"horeca", completato:true, km:null, eta:"3-10 anni per Småland", costo:"ristorante economico, Småland gratis", io:"indoor", meteo:"qualsiasi", note:"L'area giochi sorvegliata 'Småland' permette di lasciare i bambini per un'ora mentre si fa shopping o si mangia al ristorante.", link:null,
+  eta_en:"3-10 years for Småland", costo_en:"affordable restaurant, Småland free", note_en:"The supervised 'Småland' play area lets you drop kids off for an hour while you shop or eat at the restaurant."},
+{nome:"Bar Muza", cat:"horeca", completato:true, comune:null, eta:"tutte", costo:"prezzi bar", io:"indoor", meteo:"qualsiasi", note:"Informazioni non verificate online. Verificare comune e kindvriendelijkheid sul posto.",
+  eta_en:"all ages", costo_en:"bar prices", note_en:"Not confidently verified online. Verify town and kid-friendliness locally."},
+
+// ===== LONTANO BE (completate) =====
+{nome:"Bobbejaanland", comune:"Kasterlee", cat:"lontano-be", completato:true, km:null, eta:"tutte", costo:"~35-40€ (varia secondo il giorno)", io:"outdoor", meteo:"sole", note:"Storico parco divertimenti nella Kempen, montagne russe e giostre per tutte le età. Conviene combinare ticket+parcheggio o abbonamento se si va più volte.", link:"https://www.bobbejaanland.be",
+  eta_en:"all ages", costo_en:"~€35-40 (varies by date)", note_en:"Historic amusement park in the Kempen, roller coasters and rides for all ages. A season pass pays off with repeat visits."},
+{nome:"Mega Speelstad", comune:"Lille (Wechelderzande)", cat:"lontano-be", completato:true, km:null, eta:"piccoli (adulti dai 15 anni gratis)", costo:"a pagamento bambini, adulti gratis", io:"misto", meteo:"qualsiasi", note:"Grande parco giochi indoor+outdoor (Speelstad + Toverstad) con giostrine, trenino, gonfiabili, tutto incluso nel biglietto.", link:"https://www.speelstad.be",
+  eta_en:"toddlers/kids (adults 15+ free)", costo_en:"paid for kids, adults free", note_en:"Large indoor+outdoor playground (Speelstad + Toverstad) with rides, a little train, inflatables, all included in the ticket."},
+{nome:"De Kom", comune:"Tremelo", cat:"lontano-be", completato:true, km:null, eta:"tutte", costo:"parco giochi gratis, ristorante a pagamento", io:"misto", meteo:"qualsiasi", note:"Ristorante con parco giochi indoor+outdoor gratuito visibile dalle sale e dal terrazzo, vicino al negozio 'Kinderplaneet'.", link:"https://www.tremelo.be/bedrijvendetail/258/de-kom",
+  eta_en:"all ages", costo_en:"playground free, restaurant paid", note_en:"Restaurant with a free indoor+outdoor playground visible from the dining rooms and terrace, next to the 'Kinderplaneet' shop."},
+{nome:"Bokrijk", comune:"Genk", cat:"lontano-be", completato:true, km:null, eta:"tutte (gratis <3)", costo:"museo 3€ (3-12 anni), speeltuin gratis", io:"misto", meteo:"qualsiasi", note:"Museo a cielo aperto sulla vita rurale fiamminga + il parco giochi più grande delle Fiandre, completamente gratuito.", link:"https://bokrijk.be",
+  eta_en:"all ages (free <3)", costo_en:"museum €3 (age 3-12), playground free", note_en:"Open-air museum on Flemish rural life plus the largest playground in Flanders, completely free."},
+{nome:"Bellewaerde", comune:"Zonnebeke (Ieper)", cat:"lontano-be", completato:true, km:null, eta:"tutte", costo:"a pagamento, prezzi variabili", io:"outdoor", meteo:"sole", note:"Il parco divertimenti più antico del Belgio (dal 1954), 37 attrazioni tra cui 4 montagne russe, aquapark incluso da giugno a settembre.", link:"https://www.bellewaerde.be",
+  eta_en:"all ages", costo_en:"paid, prices vary", note_en:"Belgium's oldest amusement park (since 1954), 37 attractions including 4 roller coasters, aquapark included Jun-Sep."},
+{nome:"Pairi Daiza", comune:"Brugelette", cat:"lontano-be", completato:true, km:null, eta:"tutte", costo:"a pagamento, prezzi variabili", io:"misto", meteo:"qualsiasi", note:"Zoo e giardino botanico su un'ex abbazia cistercense, 75 ettari, 7000+ animali. Uno dei parchi più visitati del Belgio.", link:"https://www.pairidaiza.eu",
+  eta_en:"all ages", costo_en:"paid, prices vary", note_en:"Zoo and botanical garden on a former Cistercian abbey, 75 hectares, 7,000+ animals. One of Belgium's most visited parks."},
+{nome:"Parc Chlorophylle", comune:"Manhay (Dochamps, Ardenne)", cat:"lontano-be", completato:true, km:null, eta:"3-12 anni", costo:"~7,50€ adulti, ~5,50€ bambini (prezzi indicativi, da verificare)", io:"outdoor", meteo:"qualsiasi", note:"Parco natura-gioco di 9 ettari nelle Ardenne con percorso educativo di 2km, 33 attrazioni in legno, ponte tra le chiome degli alberi. Aperto metà mar-metà nov.", link:"https://www.parcchlorophylle.com",
+  eta_en:"3-12 years", costo_en:"~€7.50 adults, ~€5.50 kids (indicative, verify)", note_en:"9-hectare nature-play park in the Ardennes with a 2km educational trail, 33 wooden play stations, a treetop walkway. Open mid-Mar to mid-Nov."},
+{nome:"Plopsaland De Panne", comune:"De Panne", cat:"lontano-be", completato:true, km:null, eta:"piccoli (2-12 anni ideale)", costo:"a pagamento, prezzi variabili (~35-40€)", io:"outdoor", meteo:"sole", note:"Parco a tema dei personaggi Studio 100 (Samson, Kabouter Plop, Bumba), pensato per bambini piccoli/medi più che per adolescenti.", link:"https://www.plopsa.be",
+  eta_en:"toddlers (ideal 2-12 years)", costo_en:"paid, prices vary (~€35-40)", note_en:"Theme park based on Studio 100 characters (Samson, Kabouter Plop, Bumba), geared to young/mid-age kids more than teens."},
+{nome:"Le Monde de Ayden", cat:"lontano-be", completato:true, comune:null, eta:"piccoli", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Informazioni non verificate online — probabile piccolo parco giochi indoor a tema per bambini piccoli. Verificare comune ed età consigliata sul posto.",
+  eta_en:"toddlers", costo_en:"paid", note_en:"Not confidently verified online — likely a small themed indoor playground for toddlers. Verify town and recommended age locally."},
+
+// ===== LONTANO NL (completate) =====
+{nome:"Efteling", comune:"Kaatsheuvel (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte", costo:"~38-53€ (stagionale)", io:"outdoor", meteo:"sole", note:"Il più famoso parco a tema olandese, atmosfera fiabesca (Sprookjesbos) + montagne russe di livello internazionale (Baron 1898, Symbolica). Parcheggio 15€.", link:"https://www.efteling.com",
+  eta_en:"all ages", costo_en:"~€38-53 (seasonal)", note_en:"The most famous Dutch theme park, fairytale atmosphere (Sprookjesbos) plus world-class rides (Baron 1898, Symbolica). Parking €15."},
+{nome:"Toverland", comune:"Sevenum (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte", costo:"~30-46,50€ (stagionale)", io:"misto", meteo:"qualsiasi", note:"Parco con una grande sezione indoor (Magische Vallei) completamente al riparo da pioggia, ottima alternativa nei giorni di brutto tempo.", link:"https://www.toverland.com",
+  eta_en:"all ages", costo_en:"~€30-46.50 (seasonal)", note_en:"Park with a large fully-indoor section (Magische Vallei), a great rainy-day alternative."},
+{nome:"Sprookjeswonderland", comune:"Enkhuizen (NL)", cat:"lontano-nl", completato:true, km:null, eta:"piccoli", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Parco a tema fiabe e folklore, foresta incantata con animatronici, il parco divertimenti meglio recensito d'Olanda su Google.", link:"https://www.sprookjeswonderland.nl",
+  eta_en:"toddlers/young kids", costo_en:"paid", note_en:"Fairy-tale and folklore themed park, an enchanted forest with animatronics, the best-reviewed amusement park in the Netherlands on Google."},
+{nome:"Keukenhof", comune:"Lisse (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte", costo:"a pagamento (~20-27€, solo stagione tulipani mar-mag)", io:"outdoor", meteo:"sole", note:"Il celebre giardino dei tulipani, aperto solo per circa 8 settimane in primavera. Il vicino Kasteel Keukenhof (castello e fattoria) è invece gratis tutto l'anno.", link:null,
+  eta_en:"all ages", costo_en:"paid (~€20-27, tulip season only Mar-May)", note_en:"The famous tulip garden, open only for about 8 weeks in spring. The nearby Kasteel Keukenhof (castle and farm) is free year-round."},
+{nome:"Kasteel de Haar", comune:"Utrecht (Haarzuilens, NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte", costo:"17€ adulti, 11€ bambini 4-12", io:"misto", meteo:"qualsiasi", note:"Castello fiabesco con doolhof (labirinto) e hertenkamp (parco cervi), speurtocht a tema per bambini.", link:"https://www.kasteeldehaar.nl",
+  eta_en:"all ages", costo_en:"€17 adults, €11 kids 4-12", note_en:"Fairytale-like castle with a maze and a deer park, themed scavenger hunts for kids."},
+{nome:"Blijdorp Zoo", comune:"Rotterdam (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Zoo storico di Rotterdam (dal 1857), 34 ettari, 560+ specie.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Rotterdam's historic zoo (since 1857), 34 hectares, 560+ species."},
+{nome:"Nemo Amsterdam", comune:"Amsterdam (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte, ideale 6-14", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Science museum interattivo nel cuore di Amsterdam, terrazza panoramica gratuita sul tetto.", link:null,
+  eta_en:"all ages, ideal 6-14", costo_en:"paid", note_en:"Interactive science museum in the heart of Amsterdam, free panoramic rooftop terrace."},
+{nome:"Openluchtmuseum", comune:"Arnhem (NL)", cat:"lontano-nl", completato:true, km:null, eta:"tutte (gratis <4)", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Museo a cielo aperto sulla vita olandese storica, attività a tema Nijntje/Miffy per i più piccoli.", link:null,
+  eta_en:"all ages (free <4)", costo_en:"paid", note_en:"Open-air museum on historic Dutch life, Nijntje/Miffy themed activities for young kids."},
+{nome:"Billybird Park Hemelrijk", comune:"Volkel (NL)", cat:"lontano-nl", completato:true, km:null, eta:"2-12 anni", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Parco molto vasto: laghetto balneabile, 2 parchi giochi indoor, montagne russe familiari, area gonfiabili, aperto tutto l'anno.", link:"https://billybird.nl",
+  eta_en:"2-12 years", costo_en:"paid", note_en:"Very large park: a swimming lake, 2 indoor playgrounds, a family roller coaster, inflatables area, open year-round."},
+{nome:"Speelboerderij Pierewiet", comune:"Zeeuws-Vlaanderen (NL)", cat:"lontano-nl", completato:true, km:null, eta:"fino a 12 anni", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Fattoria giochi con minigolf a tema, spray park nuovo (2025), pannenkoekenrestaurant, animali. Semplice per gli adulti.", link:"https://www.pierewiet.nl",
+  eta_en:"up to 12 years", costo_en:"paid", note_en:"Play farm with themed minigolf, a new spray park (2025), pancake restaurant, animals. Basic for adults."},
+{nome:"Julianatoren", comune:"Apeldoorn (NL)", cat:"lontano-nl", completato:true, km:null, eta:"piccoli", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Piccolo parco divertimenti pensato per bambini piccoli/in età prescolare, atmosfera raccolta.", link:"https://www.julianatoren.nl",
+  eta_en:"toddlers", costo_en:"paid", note_en:"Small amusement park designed for toddlers/preschoolers, an intimate atmosphere."},
+{nome:"Speeltuin Splinter", cat:"lontano-nl", completato:true, comune:null, eta:"piccoli", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"Informazioni non verificate online — probabile parco giochi a pagamento in Olanda. Verificare comune sul posto.",
+  eta_en:"toddlers", costo_en:"paid", note_en:"Not confidently verified online — likely a paid playground in the Netherlands. Verify the town locally."},
+{nome:"Tongelreep", comune:"Eindhoven (NL)", cat:"lontano-nl", completato:true, eta:"tutte", costo:"a pagamento", io:"indoor", meteo:"qualsiasi", note:"Complesso piscine/wave pool a Eindhoven, buona opzione indoor per giornate di pioggia.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Swimming/wave pool complex in Eindhoven, a good indoor option for rainy days."},
+{nome:"Museum Voorlinden", comune:"Wassenaar (NL)", cat:"lontano-nl", completato:true, eta:"più adatto a bambini più grandi", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Museo d'arte contemporanea con parco scultoreo, edificio moderno molto fotogenico. Meno pensato per i piccolissimi.", link:null,
+  eta_en:"more suited to older kids", costo_en:"paid", note_en:"Contemporary art museum with a sculpture park, a very photogenic modern building. Less geared to toddlers."},
+{nome:"Coppelmans", cat:"lontano-nl", completato:true, comune:"Brabante (NL, probabile)", eta:"tutte", costo:"gratis (centro giardinaggio)", io:"misto", meteo:"qualsiasi", note:"Probabile tuincentrum (centro giardinaggio) olandese con area giochi per bambini, tipica di questa catena. Verificare sede esatta.",
+  eta_en:"all ages", costo_en:"free (garden centre)", note_en:"Likely a Dutch garden centre (tuincentrum) with a kids' play area, typical of this chain. Verify the exact branch."},
+{nome:"Recreatieoord Binnenmaas", comune:"Hoeksche Waard (NL)", cat:"lontano-nl", completato:true, eta:"tutte", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"Area ricreativa con laghetto balneabile nella Hoeksche Waard, Olanda meridionale.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Recreational area with a swimming lake in the Hoeksche Waard, South Holland."},
+{nome:"Drievliet", comune:"Den Haag/Rijswijk (NL)", cat:"lontano-nl", completato:true, eta:"tutte", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"Parco divertimenti vicino a Den Haag, montagne russe e attrazioni acquatiche.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Amusement park near The Hague, roller coasters and water attractions."},
+{nome:"Forestia", comune:"Theux (Ardenne, BE)", cat:"lontano-nl", completato:true, eta:"tutte", costo:"a pagamento", io:"outdoor", meteo:"sole", note:"In realtà si trova nelle Ardenne belghe (non NL): parco animali in semi-libertà (lupi, orsi, bisonti) con percorso a piedi nel bosco.", link:null,
+  eta_en:"all ages", costo_en:"paid", note_en:"Actually located in the Belgian Ardennes (not NL): a semi-wild animal park (wolves, bears, bison) with a forest walking trail."},
+{nome:"Bij Fien en Teun", cat:"lontano-nl", completato:true, comune:null, eta:"piccoli", costo:"da verificare", io:"outdoor", meteo:"qualsiasi", note:"Informazioni non verificate online — probabile piccola fattoria/gioco a tema per bambini piccoli. Verificare comune.",
+  eta_en:"toddlers", costo_en:"to verify", note_en:"Not confidently verified online — likely a small themed farm/play spot for toddlers. Verify the town."},
+{nome:"Pukkemuk Dongen", comune:"Dongen (NL)", cat:"lontano-nl", completato:true, eta:"piccoli", costo:"a pagamento", io:"misto", meteo:"qualsiasi", note:"Nome che richiama un parco giochi a Dongen (Brabante, NL). Verificare dettagli aggiornati.",
+  eta_en:"toddlers", costo_en:"paid", note_en:"Name suggests a playground in Dongen (Brabant, NL). Verify up-to-date details."},
+{nome:"Tulip Barn", cat:"lontano-nl", completato:true, comune:"Olanda (probabile zona bulbi)", eta:"tutte", costo:"a pagamento (stagionale)", io:"outdoor", meteo:"sole", note:"Probabile fattoria/campo di tulipani con esperienza a tema per turisti, stagionale (primavera). Verificare località esatta.",
+  eta_en:"all ages", costo_en:"paid (seasonal)", note_en:"Likely a tulip farm/field with a themed tourist experience, seasonal (spring). Verify the exact location."},
+];
+DEFAULT_ACTIVITIES.forEach((a,i)=>a.id = 'd'+i);
+
+// ===================================================================
+// PERSISTENCE (localStorage) — overrides / custom additions / deletions
+// ===================================================================
+const STORAGE_KEY = 'uitstapjes_v1';
+
+function loadStore(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {overrides:{}, custom:[], deleted:[]};
+    const parsed = JSON.parse(raw);
+    return {overrides: parsed.overrides||{}, custom: parsed.custom||[], deleted: parsed.deleted||[]};
+  } catch(e){ return {overrides:{}, custom:[], deleted:[]}; }
+}
+function saveStore(store){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+}
+let store = loadStore();
+let customIdCounter = store.custom.reduce((max,a)=>{
+  const n = parseInt((a.id||'c0').replace('c',''),10);
+  return Math.max(max, isNaN(n)?0:n);
+}, 0) + 1;
+
+function buildActivities(){
+  const base = DEFAULT_ACTIVITIES
+    .filter(a => !store.deleted.includes(a.id))
+    .map(a => store.overrides[a.id] ? Object.assign({}, a, store.overrides[a.id]) : a);
+  const custom = store.custom.filter(a => !store.deleted.includes(a.id));
+  return base.concat(custom);
+}
+let activities = buildActivities();
+
+// ===================================================================
+// UI TEXT
+// ===================================================================
+const METEO_LABEL = {
+  it: {sole:"sole", qualsiasi:"qualsiasi", asciutto:"asciutto", caldo:"caldo (giochi d'acqua)"},
+  en: {sole:"sunny", qualsiasi:"any weather", asciutto:"dry days", caldo:"hot days (water play)"}
+};
+const IO_LABEL_CHIP = {
+  it: {outdoor:"☀️ Outdoor", indoor:"🏠 Indoor", misto:"🔀 Misto"},
+  en: {outdoor:"☀️ Outdoor", indoor:"🏠 Indoor", misto:"🔀 Mixed"}
+};
+const WEATHER_LABEL_CHIP = {
+  it: {sole:"☀️ Sole", qualsiasi:"⛅ Qualsiasi", asciutto:"🌤️ Asciutto", caldo:"🔥 Giorni caldi"},
+  en: {sole:"☀️ Sunny", qualsiasi:"⛅ Any weather", asciutto:"🌤️ Dry days", caldo:"🔥 Hot days"}
+};
+const UI = {
+  it: {eyebrow:"Kempen &amp; dintorni · gita del giorno", title:"Cosa facciamo oggi?",
+       subtitle:"La lista di attività per famiglia, con filtri per trovare la gita giusta in base a meteo, età e voglia del momento.",
+       surprise:"Sorprendimi", surpriseSub:"Pesca un'attività tra quelle filtrate",
+       lblCat:"Categoria", lblIo:"Indoor / Outdoor", lblWeather:"Meteo ideale",
+       tutte:"Tutte", results:" risultati", notePratiche:"Note pratiche", sito:"Sito ufficiale →",
+       daCompletare:"da completare", nessuna:"Nessuna attività corrisponde a questi filtri.<br>Prova a rilassarne qualcuno.",
+       completate:" completate", footer:"Uitstapjes · dati compilati progressivamente · v0 mockup",
+       surpriseAlert:"🧭 Oggi si va a: ", surpriseNone:"Nessuna attività disponibile con questi filtri.",
+       addLink:"+ Aggiungi attività", modalTitleNew:"Nuova attività", modalTitleEdit:"Modifica attività",
+       fNome:"Nome", fComune:"Comune", fIndirizzo:"Indirizzo", fCat:"Categoria", fKm:"Km / durata", fEta:"Età consigliata",
+       fCosto:"Costo", fIo:"Indoor / Outdoor", fMeteo:"Meteo ideale", fNote:"Note pratiche (italiano)",
+       fLink:"Link sito ufficiale", sectionEn:"Versione inglese (opzionale)", fEtaEn:"Età (EN)",
+       fCostoEn:"Costo (EN)", fNoteEn:"Note (EN)", btnCancel:"Annulla", btnSave:"Salva",
+       confirmDelete:"Eliminare questa attività? L'azione non può essere annullata."},
+  en: {eyebrow:"Kempen &amp; surroundings · pick of the day", title:"What shall we do today?",
+       subtitle:"The family activity list, with filters to find the right outing for today's weather, ages, and mood.",
+       surprise:"Surprise me", surpriseSub:"Draws an activity from the filtered results",
+       lblCat:"Category", lblIo:"Indoor / Outdoor", lblWeather:"Ideal weather",
+       tutte:"All", results:" results", notePratiche:"Practical notes", sito:"Official website →",
+       daCompletare:"to complete", nessuna:"No activity matches these filters.<br>Try loosening one of them.",
+       completate:" completed", footer:"Uitstapjes · data compiled progressively · v0 mockup",
+       surpriseAlert:"🧭 Today we're going to: ", surpriseNone:"No activity available with these filters.",
+       addLink:"+ Add activity", modalTitleNew:"New activity", modalTitleEdit:"Edit activity",
+       fNome:"Name", fComune:"Location", fIndirizzo:"Address", fCat:"Category", fKm:"Km / duration", fEta:"Recommended age",
+       fCosto:"Cost", fIo:"Indoor / Outdoor", fMeteo:"Ideal weather", fNote:"Practical notes (Italian)",
+       fLink:"Official website link", sectionEn:"English version (optional)", fEtaEn:"Age (EN)",
+       fCostoEn:"Cost (EN)", fNoteEn:"Notes (EN)", btnCancel:"Cancel", btnSave:"Save",
+       confirmDelete:"Delete this activity? This cannot be undone."}
+};
+let currentLang = 'it';
+let state = { cat:null, io:null, meteo:null };
+
+// ===================================================================
+// FILTER CHIPS
+// ===================================================================
+function buildChipRow(container, options, key, tutteLabel){
+  container.innerHTML = '';
+  const allChip = document.createElement('div');
+  allChip.className = 'chip' + (state[key]===null?' active':'');
+  allChip.textContent = tutteLabel;
+  allChip.onclick = () => { state[key]=null; render(); };
+  container.appendChild(allChip);
+  options.forEach(opt=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (state[key]===opt.value?' active':'');
+    chip.textContent = opt.label;
+    chip.onclick = () => { state[key] = state[key]===opt.value ? null : opt.value; render(); };
+    container.appendChild(chip);
+  });
+}
+function renderFilters(){
+  const t = UI[currentLang];
+  buildChipRow(document.getElementById('catRow'),
+    Object.entries(CATS).map(([k,v])=>({value:k,label:v.icon+' '+v[currentLang]})), 'cat', t.tutte);
+  buildChipRow(document.getElementById('ioRow'),
+    Object.entries(IO_LABEL_CHIP[currentLang]).map(([value,label])=>({value,label})), 'io', t.tutte);
+  buildChipRow(document.getElementById('weatherRow'),
+    Object.entries(WEATHER_LABEL_CHIP[currentLang]).map(([value,label])=>({value,label})), 'meteo', t.tutte);
+}
+
+function matches(a){
+  if (state.cat && a.cat !== state.cat) return false;
+  if (state.io && a.io !== state.io) return false;
+  if (state.meteo && a.meteo !== state.meteo) return false;
+  return true;
+}
+
+// ===================================================================
+// RENDER CARDS
+// ===================================================================
+function render(){
+  renderFilters();
+  const t = UI[currentLang];
+  const filtered = activities.filter(matches);
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  document.getElementById('resultCount').textContent = filtered.length + t.results;
+
+  if (filtered.length === 0){
+    grid.innerHTML = `<div class="empty-state">${t.nessuna}</div>`;
+    return;
+  }
+
+  filtered.forEach(a=>{
+    const eta = (currentLang === 'en' && a.eta_en) ? a.eta_en : a.eta;
+    const costo = (currentLang === 'en' && a.costo_en) ? a.costo_en : a.costo;
+    const note = (currentLang === 'en' && a.note_en) ? a.note_en : a.note;
+    const meteoLabel = a.meteo ? METEO_LABEL[currentLang][a.meteo] : null;
+    const catLabel = CATS[a.cat] ? CATS[a.cat][currentLang] : a.cat;
+    const catIcon = CATS[a.cat] ? CATS[a.cat].icon : '📍';
+
+    const card = document.createElement('div');
+    card.className = 'card' + (a.completato ? '' : ' pending');
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="waypoint">${catIcon}</div>
+        <div class="card-title-wrap">
+          <div class="card-name">${a.nome}</div>
+          <div class="card-comune">${a.comune || catLabel}${a.indirizzo ? ' · ' + a.indirizzo : ''}</div>
+        </div>
+        ${a.completato ? '' : `<div class="pending-tag">${t.daCompletare}</div>`}
+        <div class="card-actions">
+          <button class="icon-btn" data-action="edit" title="edit">✏️</button>
+          <button class="icon-btn danger" data-action="delete" title="delete">🗑️</button>
+        </div>
+      </div>
+      ${a.completato ? `
+      <div class="tag-row">
+        ${a.km ? `<span class="tag">📏 ${a.km}</span>` : ''}
+        ${eta ? `<span class="tag">👶 ${eta}</span>` : ''}
+        ${costo ? `<span class="tag ${costo.toLowerCase().includes('gratis')||costo.toLowerCase().includes('free')?'cost-free':''}">💶 ${costo}</span>` : ''}
+        ${meteoLabel ? `<span class="tag weather">⛅ ${meteoLabel}</span>` : ''}
+      </div>
+      <div class="card-detail">
+        <div class="card-note-label">${t.notePratiche}</div>
+        <div>${note || ''}</div>
+        ${a.link ? `<div style="margin-top:8px;"><a href="${a.link}" target="_blank" rel="noopener">${t.sito}</a></div>` : ''}
+      </div>` : ''}
+    `;
+    card.addEventListener('click', (ev)=>{
+      const actionEl = ev.target.closest('[data-action]');
+      if (actionEl){
+        ev.stopPropagation();
+        if (actionEl.dataset.action === 'edit') openModal(a.id);
+        if (actionEl.dataset.action === 'delete') { ev.currentTarget && ev.currentTarget.blur(); requestDelete(a.id); }
+        return;
+      }
+      if (a.completato) card.classList.toggle('open');
+      else openModal(a.id);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function applyStaticText(){
+  const t = UI[currentLang];
+  document.getElementById('t-eyebrow').innerHTML = t.eyebrow;
+  document.getElementById('t-title').textContent = t.title;
+  document.getElementById('t-subtitle').textContent = t.subtitle;
+  document.getElementById('t-surprise').textContent = t.surprise;
+  document.getElementById('t-surprise-sub').textContent = t.surpriseSub;
+  document.getElementById('t-lbl-cat').textContent = t.lblCat;
+  document.getElementById('t-lbl-io').textContent = t.lblIo;
+  document.getElementById('t-lbl-weather').textContent = t.lblWeather;
+  document.getElementById('t-footer').textContent = t.footer;
+  document.getElementById('t-add-link').textContent = t.addLink;
+  const done = activities.filter(a=>a.completato).length;
+  document.getElementById('progressText').textContent = done + ' / ' + activities.length + t.completate;
+  document.getElementById('progressFill').style.width = Math.round(done/activities.length*100) + '%';
+  document.getElementById('langIt').classList.toggle('active', currentLang==='it');
+  document.getElementById('langEn').classList.toggle('active', currentLang==='en');
+  document.documentElement.lang = currentLang;
+
+  // modal labels
+  document.getElementById('t-f-nome').textContent = t.fNome;
+  document.getElementById('t-f-comune').textContent = t.fComune;
+  document.getElementById('t-f-indirizzo').textContent = t.fIndirizzo;
+  document.getElementById('t-f-cat').textContent = t.fCat;
+  document.getElementById('t-f-km').textContent = t.fKm;
+  document.getElementById('t-f-eta').textContent = t.fEta;
+  document.getElementById('t-f-costo').textContent = t.fCosto;
+  document.getElementById('t-f-io').textContent = t.fIo;
+  document.getElementById('t-f-meteo').textContent = t.fMeteo;
+  document.getElementById('t-f-note').textContent = t.fNote;
+  document.getElementById('t-f-link').textContent = t.fLink;
+  document.getElementById('t-section-en').textContent = t.sectionEn;
+  document.getElementById('t-f-eta-en').textContent = t.fEtaEn;
+  document.getElementById('t-f-costo-en').textContent = t.fCostoEn;
+  document.getElementById('t-f-note-en').textContent = t.fNoteEn;
+  document.getElementById('t-btn-cancel').textContent = t.btnCancel;
+  document.getElementById('t-btn-save').textContent = t.btnSave;
+}
+
+function setLang(l){
+  currentLang = l;
+  applyStaticText();
+  render();
+}
+
+// ===================================================================
+// MODAL: add / edit
+// ===================================================================
+function populateCatSelect(){
+  const sel = document.getElementById('f-cat');
+  sel.innerHTML = Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.icon} ${v[currentLang]}</option>`).join('');
+}
+
+function openModal(id){
+  populateCatSelect();
+  const t = UI[currentLang];
+  document.getElementById('t-modal-title').textContent = id ? t.modalTitleEdit : t.modalTitleNew;
+  document.getElementById('f-id').value = id || '';
+  document.getElementById('deleteBtn').style.display = id ? 'block' : 'none';
+
+  const a = id ? activities.find(x=>x.id===id) : null;
+  document.getElementById('f-nome').value = a ? (a.nome||'') : '';
+  document.getElementById('f-comune').value = a ? (a.comune||'') : '';
+  document.getElementById('f-indirizzo').value = a ? (a.indirizzo||'') : '';
+  document.getElementById('f-cat').value = a ? (a.cat||'wandelingen') : 'wandelingen';
+  document.getElementById('f-km').value = a ? (a.km||'') : '';
+  document.getElementById('f-eta').value = a ? (a.eta||'') : '';
+  document.getElementById('f-costo').value = a ? (a.costo||'') : '';
+  document.getElementById('f-io').value = a ? (a.io||'') : '';
+  document.getElementById('f-meteo').value = a ? (a.meteo||'') : '';
+  document.getElementById('f-note').value = a ? (a.note||'') : '';
+  document.getElementById('f-link').value = a ? (a.link||'') : '';
+  document.getElementById('f-eta-en').value = a ? (a.eta_en||'') : '';
+  document.getElementById('f-costo-en').value = a ? (a.costo_en||'') : '';
+  document.getElementById('f-note-en').value = a ? (a.note_en||'') : '';
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function saveActivity(ev){
+  ev.preventDefault();
+  const id = document.getElementById('f-id').value || null;
+  const fields = {
+    nome: document.getElementById('f-nome').value.trim(),
+    comune: document.getElementById('f-comune').value.trim(),
+    indirizzo: document.getElementById('f-indirizzo').value.trim() || null,
+    cat: document.getElementById('f-cat').value,
+    km: document.getElementById('f-km').value.trim() || null,
+    eta: document.getElementById('f-eta').value.trim() || null,
+    costo: document.getElementById('f-costo').value.trim() || null,
+    io: document.getElementById('f-io').value || null,
+    meteo: document.getElementById('f-meteo').value || null,
+    note: document.getElementById('f-note').value.trim() || null,
+    link: document.getElementById('f-link').value.trim() || null,
+    eta_en: document.getElementById('f-eta-en').value.trim() || null,
+    costo_en: document.getElementById('f-costo-en').value.trim() || null,
+    note_en: document.getElementById('f-note-en').value.trim() || null,
+  };
+  // consider a card "complete" once it has at least eta, costo or note filled in
+  fields.completato = !!(fields.eta || fields.costo || fields.note || fields.km);
+
+  if (id){
+    if (id.startsWith('c')){
+      const idx = store.custom.findIndex(x=>x.id===id);
+      if (idx > -1) store.custom[idx] = Object.assign({}, store.custom[idx], fields);
+    } else {
+      store.overrides[id] = Object.assign({}, store.overrides[id]||{}, fields);
+    }
+  } else {
+    const newId = 'c' + (customIdCounter++);
+    store.custom.push(Object.assign({id:newId}, fields));
+  }
+  saveStore(store);
+  activities = buildActivities();
+  closeModal();
+  applyStaticText();
+  render();
+  return false;
+}
+
+function requestDelete(id){
+  const t = UI[currentLang];
+  if (!confirm(t.confirmDelete)) return;
+  store.deleted.push(id);
+  saveStore(store);
+  activities = buildActivities();
+  applyStaticText();
+  render();
+}
+function deleteCurrentActivity(){
+  const id = document.getElementById('f-id').value;
+  if (!id) return;
+  closeModal();
+  requestDelete(id);
+}
+
+// ===================================================================
+// SURPRISE ME
+// ===================================================================
+document.getElementById('surpriseBtn').onclick = function(){
+  const t = UI[currentLang];
+  const pool = activities.filter(a=>matches(a) && a.completato);
+  const usablePool = pool.length ? pool : activities.filter(matches);
+  if (usablePool.length === 0){ alert(t.surpriseNone); return; }
+  this.classList.add('spin');
+  setTimeout(()=>this.classList.remove('spin'), 650);
+  const pick = usablePool[Math.floor(Math.random()*usablePool.length)];
+  setTimeout(()=>{
+    alert(t.surpriseAlert + pick.nome + (pick.comune ? ' ('+pick.comune+')' : ''));
+    const el = [...document.querySelectorAll('.card-name')].find(e=>e.textContent===pick.nome);
+    if (el) { el.closest('.card').classList.add('open'); el.scrollIntoView({behavior:'smooth', block:'center'}); }
+  }, 300);
+};
+
+// ===================================================================
+// INIT
+// ===================================================================
+applyStaticText();
+render();
+</script>
+</body>
+</html>
